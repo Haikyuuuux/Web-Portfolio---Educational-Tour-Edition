@@ -1,0 +1,61 @@
+# **Company Visit Journal**
+
+Third-Year Bachelor of Science in Information Technology (BSIT)
+
+**Title: Educational Company Visit and Learning Experiences**
+
+As a third-year Information Technology student, our educational company visit provided me with an opportunity to learn how IT knowledge and skills are applied in real-world industries and government offices. Through our visits to Jairosoft, Active Systems Software Inc., Central 911, and the Public Safety and Security Office (PSSO), I gained a better understanding of how technology supports software development, business operations, emergency response, and public safety. These experiences helped me appreciate the importance of technical knowledge, teamwork, problem-solving, and professionalism in preparing for my future career in the IT industry.
+
+## **First Company: Jairosoft**
+
+Company visit journal entry
+
+During our first company visit to Jairosoft, I learned about the different technology services they provide, including software development, low-code and no-code development, digital experience platforms, platform engineering, and artificial intelligence and machine learning. I also learned about their use of Agile software development methodology, which involves working in stages, continuously improving the product, and adapting to changing client requirements. As a third-year IT student, this visit helped me understand how the programming and software development concepts we study in school are applied in professional projects. I realized that developing software is not only about writing code but also about designing reliable systems, understanding user needs, testing applications, and collaborating with a team to deliver quality solutions.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://jairosoft.com\&sz=32)
+
+Jairosoft
+
+
+
+## **Second Company: Active Systems Software Inc.**
+
+Company visit journal entry
+
+During our second company visit to Active Systems Software Inc., I learned how information technology is used to improve business operations through integrated software solutions. The company develops business management systems such as ActiveOne, which helps organizations manage accounting, inventory, sales, and other business processes. I also learned that the company provides IT services such as hardware and operating system configuration, network management installation, computer servicing, technical support, and software training. This visit helped me understand the importance of database management, system development, networking, and technical support in the IT industry. I realized that IT professionals play an important role in helping businesses become more organized, efficient, and productive through the proper use of technology.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://activesystems.ph\&sz=32)
+
+activesystems.ph
+
+
+
+## **Third Company: Central 911 Emergency Response Center**
+
+Company visit journal entry
+
+During our third visit to the Davao City Central 911 Emergency Response Center, I learned how technology is used to support emergency services and protect the lives of people in the community. Central 911 provides emergency assistance, including medical response, search and rescue, fire suppression, and coordination with other emergency agencies. I learned that the center uses an integrated system to connect residents who need assistance with the nearest emergency responders. As an IT student, I found this visit meaningful because it showed how communication systems, geographic information systems (GIS), information management, and reliable technology can contribute to faster and more organized emergency response. I realized that IT is not only used in businesses and offices but also plays a vital role in public service, where system reliability and accurate information can make a significant difference in people's lives.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://davaocity.gov.ph\&sz=32)
+
+City Government of Davao
+
+
+
+## **Fourth Company: Public Safety and Security Office (PSSO)**
+
+Company visit journal entry
+
+During our fourth company visit to the Public Safety and Security Office (PSSO) of Davao City, I learned about the important role of technology in maintaining peace, order, and public safety. The PSSO serves as a coordinating center for various safety and security operations in the city. One of its important functions is the real-time monitoring of CCTV cameras in major intersections, public areas, and designated security zones. I learned how surveillance systems, communication technology, and information sharing help authorities monitor situations and coordinate their responses effectively. As a third-year IT student, this visit gave me a better understanding of how computer networks, CCTV systems, data management, and information security are applied in government operations. I also realized the importance of protecting sensitive information and maintaining reliable systems, especially when technology is used for public safety and security.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://davaocity.gov.ph\&sz=32)
+
+City Government of Davao
+
+
+
+## **Overall Reflection**
+
+Overall, our educational company visit was a valuable learning experience because it allowed me to see how the knowledge and skills I am developing as an Information Technology student are applied in different professional environments. Each company and government office demonstrated a different use of technology, from software development and business management systems to emergency communication and public safety monitoring. These visits helped me understand that being an IT professional requires more than technical skills; it also requires critical thinking, adaptability, teamwork, communication, and responsibility. The experience motivated me to continue improving my knowledge in programming, networking, database management, and system administration so that I can become a competent IT professional in the future.
+
+The journal paragraphs are based on the organizations’ official websites and written from a third-year BSIT student’s perspective. You can adjust the wording to include specific activities, demonstrations, or discussions that actually happened during your visits.
