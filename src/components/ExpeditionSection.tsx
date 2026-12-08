@@ -1,4 +1,4 @@
-import { Expand, ExternalLink, ImagePlus, Plus } from 'lucide-react'
+import { Expand, ExternalLink } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import type { CompanyVisit, TourPhoto } from '../data/tourData'
 import { useSectionProgress } from '../hooks/useSectionProgress'
@@ -8,8 +8,6 @@ interface ExpeditionSectionProps {
   visits: CompanyVisit[]
   activeVisitId: CompanyVisit['id']
   onActiveVisitChange: (visitId: CompanyVisit['id']) => void
-  localCompanyPhotos: Record<string, TourPhoto[]>
-  onAddLocalCompanyPhotos: (companyId: CompanyVisit['id'], files: FileList) => void
   onOpenLightbox: (photos: TourPhoto[], index: number) => void
 }
 
@@ -17,13 +15,10 @@ export function ExpeditionSection({
   visits,
   activeVisitId,
   onActiveVisitChange,
-  localCompanyPhotos,
-  onAddLocalCompanyPhotos,
   onOpenLightbox,
 }: ExpeditionSectionProps) {
   const sectionRef = useRef<HTMLElement | null>(null)
   const chapterRefs = useRef<Record<string, HTMLElement | null>>({})
-  const fileInputRefs = useRef<Record<string, HTMLInputElement | null>>({})
   const [selectedThumbByCompany, setSelectedThumbByCompany] = useState<
     Record<string, number>
   >({})
@@ -62,10 +57,7 @@ export function ExpeditionSection({
   const activeVisit =
     visits.find((v) => v.id === activeVisitId) ?? visits[0]
 
-  const activeCompanyPhotos = [
-    ...activeVisit.photos,
-    ...(localCompanyPhotos[activeVisit.id] ?? []),
-  ]
+  const activeCompanyPhotos = activeVisit.photos
   const activePhotoIndex = Math.min(
     selectedThumbByCompany[activeVisit.id] ?? 0,
     Math.max(0, activeCompanyPhotos.length - 1),
@@ -173,10 +165,7 @@ export function ExpeditionSection({
             </div>
             {visits.map((visit) => {
               const isActive = visit.id === activeVisit.id
-              const visitPhotos = [
-                ...visit.photos,
-                ...(localCompanyPhotos[visit.id] ?? []),
-              ]
+              const visitPhotos = visit.photos
 
               return (
                 <article
@@ -250,38 +239,8 @@ export function ExpeditionSection({
                           />
                         </button>
                       ))}
-
-                      <button
-                        type="button"
-                        onClick={() => fileInputRefs.current[visit.id]?.click()}
-                        className="flex aspect-[4/3] flex-col items-center justify-center rounded-xl border border-dashed border-white/20 bg-white/[0.02] p-3 text-center"
-                      >
-                        <ImagePlus
-                          className="h-4 w-4"
-                          style={{ color: visit.accentHex }}
-                        />
-                        <span className="font-mono mt-1.5 text-[10px] text-white/65">
-                          + ADD PHOTO
-                        </span>
-                      </button>
                     </div>
                   </div>
-
-                  <input
-                    ref={(el) => {
-                      fileInputRefs.current[visit.id] = el
-                    }}
-                    type="file"
-                    accept="image/*"
-                    multiple
-                    className="hidden"
-                    onChange={(event) => {
-                      if (event.target.files && event.target.files.length > 0) {
-                        onAddLocalCompanyPhotos(visit.id, event.target.files)
-                        event.target.value = ''
-                      }
-                    }}
-                  />
                 </article>
               )
             })}
@@ -347,8 +306,8 @@ export function ExpeditionSection({
                 </button>
               )}
 
-              {/* Thumbnail Strip + Reserved Open Slot */}
-              <div className="mt-4 grid grid-cols-6 gap-2.5">
+              {/* Thumbnail Strip */}
+              <div className="mt-4 grid grid-cols-5 gap-2.5 sm:grid-cols-6">
                 {activeCompanyPhotos.map((photo, idx) => {
                   const isCurrentThumb = idx === activePhotoIndex
                   return (
@@ -377,18 +336,6 @@ export function ExpeditionSection({
                     </button>
                   )
                 })}
-
-                <button
-                  type="button"
-                  onClick={() => fileInputRefs.current[activeVisit.id]?.click()}
-                  title="Add photo"
-                  className="flex aspect-[4/3] flex-col items-center justify-center rounded-xl border border-dashed border-white/20 bg-white/[0.02] text-white/60 transition-colors hover:border-white/45 hover:bg-white/[0.06] hover:text-white"
-                >
-                  <Plus className="h-4 w-4" />
-                  <span className="font-mono mt-0.5 text-[9px] uppercase">
-                    Add
-                  </span>
-                </button>
               </div>
             </div>
           </div>

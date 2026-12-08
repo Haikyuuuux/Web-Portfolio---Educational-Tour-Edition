@@ -4,6 +4,7 @@ import type { TourPhoto } from '../data/tourData'
 import { ABOUT_ME, PROFILE_PHOTO, TECH_STACK } from '../data/tourData'
 import { useSectionProgress } from '../hooks/useSectionProgress'
 import { ScrollReveal } from './ScrollReveal'
+import { TechIcon } from './TechIcon'
 
 interface AboutSectionProps {
   onOpenLightbox: (photos: TourPhoto[], index: number) => void
@@ -369,9 +370,10 @@ export function AboutSection({ onOpenLightbox }: AboutSectionProps) {
                           className="pointer-events-none absolute inset-0 rounded-full border border-white/20"
                         />
 
-                        <span className="font-mono relative z-10 text-[10px] font-bold tracking-tight text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] sm:text-[11px]">
-                          {tech.shortCode}
-                        </span>
+                        <TechIcon
+                          id={tech.id}
+                          className="relative z-10 h-7 w-7 drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)] sm:h-8 sm:w-8"
+                        />
                       </button>
 
                       <span
@@ -390,14 +392,15 @@ export function AboutSection({ onOpenLightbox }: AboutSectionProps) {
 
               {/* Active Planet Telemetry Readout */}
               <div className="relative z-10 mt-6 flex flex-col justify-between gap-2 rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 sm:flex-row sm:items-center">
-                <div>
+                <div className="flex items-center gap-2">
+                  <TechIcon id={activeTech.id} className="h-4 w-4 shrink-0" />
                   <span
                     className="font-display text-sm font-semibold"
                     style={{ color: activeTech.accentHex }}
                   >
                     {activeTech.name}
                   </span>
-                  <span className="mx-2 text-white/30">·</span>
+                  <span className="text-white/30">·</span>
                   <span className="text-xs font-medium text-white/85">
                     {activeTech.role}
                   </span>

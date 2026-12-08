@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { TechItem } from '../data/tourData'
 import { TECH_STACK } from '../data/tourData'
+import { TechIcon } from './TechIcon'
 
 type StackCategory = 'All' | TechItem['category']
 
@@ -87,10 +88,7 @@ export function TechStackSection() {
                     <span className="font-mono text-[11px] text-white/35">
                       {String(index + 1).padStart(2, '0')}
                     </span>
-                    <span
-                      className="h-2 w-2 rounded-full"
-                      style={{ backgroundColor: tech.accentHex }}
-                    />
+                    <TechIcon id={tech.id} className="h-5 w-5 shrink-0" />
                     <span className="font-display text-base font-medium text-white">
                       {tech.name}
                     </span>
