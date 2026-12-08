@@ -100,9 +100,9 @@ export function ContactSection() {
       if (!response.ok) {
         setStatus('error')
         const fallbackMessage =
-          response.status === 404
-            ? 'Contact endpoint (/api/contact) was not found. Make sure api/contact.ts is deployed or run locally with npm run dev.'
-            : 'Unable to send your message right now. Please try again or email directly.'
+          response.status === 404 || response.status === 405
+            ? `Contact endpoint (/api/contact) is unavailable (HTTP ${response.status}). Make sure api/contact.ts is deployed on Vercel or run locally with npm run dev.`
+            : `Unable to send your message right now (HTTP ${response.status}). Please try again or email directly.`
         setFeedback(data.error || fallbackMessage)
         return
       }

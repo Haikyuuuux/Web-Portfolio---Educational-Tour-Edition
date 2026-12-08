@@ -177,12 +177,31 @@ interface VercelRequest {
   body?: unknown
   headers?: Record<string, string | string[] | undefined>
   socket?: { remoteAddress?: string }
+  on?: (event: string, listener: (chunk: Buffer | string) => void) => void
 }
 
 interface VercelResponse {
   status: (code: number) => VercelResponse
   json: (payload: unknown) => void
   setHeader: (name: string, value: string) => void
+}
+
+function readRawBody(req: VercelRequest): Promise<string> {
+  return new Promise((resolve, reject) => {
+    if (typeof req.on !== 'function') {
+      resolve('')
+      return
+    }
+    let raw = ''
+    req.on('data', (chunk: Buffer | string) => {
+      raw += typeof chunk === 'string' ? chunk : chunk.toString('utf-8')
+      if (raw.length > 16 * 1024) {
+        reject(new Error('PAYLOAD_TOO_LARGE'))
+      }
+    })
+    req.on('end', () => resolve(raw))
+    req.on('error', (err: Buffer | string) => reject(err))
+  })
 }
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
@@ -193,7 +212,19 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   }
 
   let parsedBody = req.body
-  if (typeof req.body === 'string') {
+  if (parsedBody === undefined) {
+    try {
+      const raw = await readRawBody(req)
+      parsedBody = raw ? JSON.parse(raw) : {}
+    } catch (err) {
+      if (err instanceof Error && err.message === 'PAYLOAD_TOO_LARGE') {
+        res.status(413).json({ error: 'Request payload too large.' })
+        return
+      }
+      res.status(400).json({ error: 'Invalid JSON request body.' })
+      return
+    }
+  } else if (typeof req.body === 'string') {
     if (req.body.length > 16 * 1024) {
       res.status(413).json({ error: 'Request payload too large.' })
       return
