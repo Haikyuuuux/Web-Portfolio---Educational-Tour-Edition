@@ -99,10 +99,11 @@ export function ContactSection() {
 
       if (!response.ok) {
         setStatus('error')
-        setFeedback(
-          data.error ||
-            'Unable to send your message right now. Please try again or email directly.',
-        )
+        const fallbackMessage =
+          response.status === 404
+            ? 'Contact endpoint (/api/contact) was not found. Make sure api/contact.ts is deployed or run locally with npm run dev.'
+            : 'Unable to send your message right now. Please try again or email directly.'
+        setFeedback(data.error || fallbackMessage)
         return
       }
 
