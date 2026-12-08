@@ -294,7 +294,7 @@ export function ContactSection() {
                     maxLength={254}
                     value={email}
                     onChange={(event) => setEmail(event.target.value)}
-                    placeholder="you@example.com"
+                    placeholder="haikoooojay@example.com"
                     className="w-full rounded-xl border border-white/15 bg-[#040812]/80 px-4 py-3 text-sm text-white placeholder:text-white/30 transition-colors focus:border-[#2EE6D6] focus:outline-none"
                   />
                 </div>

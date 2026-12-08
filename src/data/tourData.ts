@@ -443,7 +443,7 @@ export const SOCIAL_LINKS: SocialLinkItem[] = [
     id: 'linkedin',
     name: 'LinkedIn',
     handle: 'in/haiko-jay-abuloc',
-    url: 'https://www.linkedin.com/in/haiko-jay-abuloc',
+    url: 'https://www.linkedin.com/in/haiko-jay-abuloc-834205383/',
     accentHex: '#38BDF8',
   },
   {
@@ -457,7 +457,7 @@ export const SOCIAL_LINKS: SocialLinkItem[] = [
     id: 'facebook',
     name: 'Facebook',
     handle: 'haiko.abuloc',
-    url: 'https://www.facebook.com/haiko.abuloc',
+    url: 'https://www.facebook.com/haikyuuuux/',
     accentHex: '#60A5FA',
   },
 ]
