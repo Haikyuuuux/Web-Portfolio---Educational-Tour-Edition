@@ -2,6 +2,7 @@ import Lenis from 'lenis'
 import { ArrowUp } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { AboutSection } from './components/AboutSection'
+import { CertificationsSection } from './components/CertificationsSection'
 import { CosmicParallaxField } from './components/CosmicParallaxField'
 import { ExpeditionSection } from './components/ExpeditionSection'
 import { FieldArchiveSection } from './components/FieldArchiveSection'
@@ -12,12 +13,35 @@ import { ScrollReveal } from './components/ScrollReveal'
 import {
   COMPANY_VISITS,
   EXTRA_ARCHIVE_PHOTOS,
+  INITIAL_CERTIFICATES,
   JOURNAL_OVERVIEW,
   PROFILE_PHOTO,
+  type CertificateItem,
   type CompanyVisit,
   type TourPhoto,
 } from './data/tourData'
 import { prefersReducedMotion } from './hooks/useSectionProgress'
+
+const CERTIFICATES_STORAGE_KEY = 'haiko-portfolio-certifications-v1'
+
+function loadStoredCertificates(): CertificateItem[] {
+  if (typeof window === 'undefined') return []
+  try {
+    const raw = window.localStorage.getItem(CERTIFICATES_STORAGE_KEY)
+    if (!raw) return []
+    const parsed = JSON.parse(raw)
+    if (!Array.isArray(parsed)) return []
+    return parsed.filter(
+      (item): item is CertificateItem =>
+        Boolean(item) &&
+        typeof item.id === 'string' &&
+        typeof item.title === 'string' &&
+        typeof item.imageSrc === 'string',
+    )
+  } catch {
+    return []
+  }
+}
 
 function filesToTourPhotos(
   files: FileList,
@@ -41,6 +65,9 @@ export function App() {
     Record<string, TourPhoto[]>
   >({})
   const [localArchivePhotos, setLocalArchivePhotos] = useState<TourPhoto[]>([])
+  const [localCertificates, setLocalCertificates] = useState<CertificateItem[]>(
+    loadStoredCertificates,
+  )
   const [lightboxState, setLightboxState] = useState<{
     photos: TourPhoto[]
     index: number | null
@@ -107,6 +134,49 @@ export function App() {
     setLocalArchivePhotos((prev) => [...prev, ...added])
   }, [])
 
+  const handleAddCertificate = useCallback(
+    (certificate: Omit<CertificateItem, 'id' | 'isUserAdded'>) => {
+      const nextItem: CertificateItem = {
+        ...certificate,
+        id: `cert-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+        isUserAdded: true,
+      }
+      setLocalCertificates((prev) => {
+        const updated = [...prev, nextItem]
+        try {
+          window.localStorage.setItem(
+            CERTIFICATES_STORAGE_KEY,
+            JSON.stringify(updated),
+          )
+        } catch {
+          // Ignore storage quota errors and keep in session state
+        }
+        return updated
+      })
+    },
+    [],
+  )
+
+  const handleRemoveCertificate = useCallback((id: string) => {
+    setLocalCertificates((prev) => {
+      const updated = prev.filter((item) => item.id !== id)
+      try {
+        window.localStorage.setItem(
+          CERTIFICATES_STORAGE_KEY,
+          JSON.stringify(updated),
+        )
+      } catch {
+        // Ignore storage errors
+      }
+      return updated
+    })
+  }, [])
+
+  const allCertificates = useMemo(
+    () => [...INITIAL_CERTIFICATES, ...localCertificates],
+    [localCertificates],
+  )
+
   const handleOpenLightbox = useCallback((photos: TourPhoto[], index: number) => {
     setLightboxState({ photos, index })
   }, [])
@@ -137,6 +207,13 @@ export function App() {
           <HeroStage />
 
           <AboutSection onOpenLightbox={handleOpenLightbox} />
+
+          <CertificationsSection
+            certificates={allCertificates}
+            onAddCertificate={handleAddCertificate}
+            onRemoveCertificate={handleRemoveCertificate}
+            onOpenLightbox={handleOpenLightbox}
+          />
 
           <ExpeditionSection
             visits={COMPANY_VISITS}

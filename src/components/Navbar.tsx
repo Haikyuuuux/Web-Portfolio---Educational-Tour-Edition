@@ -8,6 +8,7 @@ interface NavbarProps {
 const NAV_LINKS = [
   { label: 'About', href: '#about' },
   { label: 'Stack', href: '#stack' },
+  { label: 'Certificates', href: '#certifications' },
   { label: 'Visits', href: '#expedition' },
   { label: 'Archive', href: '#archive' },
 ]
@@ -69,7 +70,7 @@ export function Navbar({ activeAccentHex }: NavbarProps) {
               <a
                 key={item.href}
                 href={item.href}
-                className="rounded-md px-3 py-1.5 text-[11px] font-medium tracking-wide text-white/75 transition-colors hover:bg-white/10 hover:text-white"
+                className="shrink-0 whitespace-nowrap rounded-md px-3 py-1.5 text-[11px] font-medium tracking-wide text-white/75 transition-colors hover:bg-white/10 hover:text-white"
               >
                 {item.label}
               </a>

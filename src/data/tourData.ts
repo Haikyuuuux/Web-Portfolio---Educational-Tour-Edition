@@ -39,6 +39,17 @@ export interface TechItem {
   accentHex: string
 }
 
+export interface CertificateItem {
+  id: string
+  title: string
+  issuer: string
+  recipient: string
+  completionDate: string
+  credentialId?: string
+  imageSrc: string
+  isUserAdded?: boolean
+}
+
 const KNOWN_COMPANY_FOLDERS = new Set([
   'jairosoft',
   'activesystems',
@@ -361,3 +372,15 @@ export const OVERALL_REFLECTION = {
     'System Administration',
   ],
 }
+
+export const INITIAL_CERTIFICATES: CertificateItem[] = [
+  {
+    id: 'cisco-networking-basics',
+    title: 'Networking Basics',
+    issuer: 'Cisco Networking Academy',
+    recipient: 'Haiko Jay Abuloc',
+    completionDate: '26 May 2026',
+    credentialId: '50d01ce9-bb48-4faa-bf4b-ea411ada8763',
+    imageSrc: '/assets/aistudio/certificates1_918a7a10.webp',
+  },
+]
