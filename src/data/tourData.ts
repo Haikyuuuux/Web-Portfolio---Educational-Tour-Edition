@@ -60,6 +60,7 @@ const KNOWN_COMPANY_FOLDERS = new Set([
 function parseImagesByFolder(): {
   byCompany: Record<string, TourPhoto[]>
   extra: TourPhoto[]
+  certificatePhotos: TourPhoto[]
   profilePhoto: TourPhoto | null
   heroPlanetPhoto: TourPhoto | null
   universeBgPhoto: TourPhoto | null
@@ -71,6 +72,7 @@ function parseImagesByFolder(): {
     psso: [],
   }
   const extra: TourPhoto[] = []
+  const certificatePhotos: TourPhoto[] = []
   let profilePhoto: TourPhoto | null = null
   let heroPlanetPhoto: TourPhoto | null = null
   let universeBgPhoto: TourPhoto | null = null
@@ -96,6 +98,8 @@ function parseImagesByFolder(): {
       heroPlanetPhoto = { ...photo, label: 'LANDING' }
     } else if (lowerName.startsWith('universe.')) {
       universeBgPhoto = { ...photo, label: 'UNIVERSE' }
+    } else if (folder === 'certificates') {
+      certificatePhotos.push(photo)
     } else if (KNOWN_COMPANY_FOLDERS.has(folder)) {
       byCompany[folder].push(photo)
     } else {
@@ -106,14 +110,21 @@ function parseImagesByFolder(): {
   return {
     byCompany,
     extra,
+    certificatePhotos,
     profilePhoto,
     heroPlanetPhoto,
     universeBgPhoto,
   }
 }
 
-const { byCompany, extra, profilePhoto, heroPlanetPhoto, universeBgPhoto } =
-  parseImagesByFolder()
+const {
+  byCompany,
+  extra,
+  certificatePhotos,
+  profilePhoto,
+  heroPlanetPhoto,
+  universeBgPhoto,
+} = parseImagesByFolder()
 
 export const PROFILE_PHOTO: TourPhoto | null = profilePhoto
 export const HERO_PLANET_PHOTO: TourPhoto | null = heroPlanetPhoto
@@ -373,7 +384,7 @@ export const OVERALL_REFLECTION = {
   ],
 }
 
-export const INITIAL_CERTIFICATES: CertificateItem[] = [
+const CURATED_CERTIFICATES: CertificateItem[] = [
   {
     id: 'cisco-networking-basics',
     title: 'Networking Basics',
@@ -381,6 +392,31 @@ export const INITIAL_CERTIFICATES: CertificateItem[] = [
     recipient: 'Haiko Jay Abuloc',
     completionDate: '26 May 2026',
     credentialId: '50d01ce9-bb48-4faa-bf4b-ea411ada8763',
-    imageSrc: '/assets/aistudio/certificates1_918a7a10.webp',
+    imageSrc: '/images/certificates/certificates1_918a7a10.webp',
   },
+]
+
+function formatCertificateTitle(filename: string): string {
+  const withoutExt = filename.replace(/\.[^.]+$/, '')
+  const cleaned = withoutExt.replace(/[_-]+/g, ' ').replace(/\s+/g, ' ').trim()
+  if (!cleaned) return 'Certificate'
+  return cleaned.replace(/\b\w/g, (char) => char.toUpperCase())
+}
+
+const curatedSrcSet = new Set(
+  CURATED_CERTIFICATES.map((item) => item.imageSrc),
+)
+
+export const INITIAL_CERTIFICATES: CertificateItem[] = [
+  ...CURATED_CERTIFICATES,
+  ...certificatePhotos
+    .filter((photo) => !curatedSrcSet.has(photo.src))
+    .map((photo) => ({
+      id: photo.id,
+      title: formatCertificateTitle(photo.filename),
+      issuer: 'Certification',
+      recipient: 'Haiko Jay Abuloc',
+      completionDate: 'Verified',
+      imageSrc: photo.src,
+    })),
 ]
