@@ -3,6 +3,7 @@ import { ArrowUp } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { AboutSection } from './components/AboutSection'
 import { CertificationsSection } from './components/CertificationsSection'
+import { ContactSection } from './components/ContactSection'
 import { CosmicParallaxField } from './components/CosmicParallaxField'
 import { ExpeditionSection } from './components/ExpeditionSection'
 import { FieldArchiveSection } from './components/FieldArchiveSection'
@@ -230,6 +231,8 @@ export function App() {
             onAddLocalArchivePhotos={handleAddLocalArchivePhotos}
             onOpenLightbox={handleOpenLightbox}
           />
+
+          <ContactSection />
         </main>
 
         <footer className="relative z-40 overflow-hidden border-t border-white/10 bg-[#05070E]/65 py-10 backdrop-blur-sm">

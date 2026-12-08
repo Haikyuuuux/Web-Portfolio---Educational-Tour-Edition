@@ -420,3 +420,45 @@ export const INITIAL_CERTIFICATES: CertificateItem[] = [
       imageSrc: photo.src,
     })),
 ]
+
+export type SocialPlatform = 'linkedin' | 'github' | 'facebook'
+
+export interface SocialLinkItem {
+  id: SocialPlatform
+  name: string
+  handle: string
+  url: string
+  accentHex: string
+}
+
+export const CONTACT_INFO = {
+  heading: "Let's Connect & Collaborate",
+  subtitle:
+    'Open to IT internships, web development collaborations, and networking engineering conversations. Send a message directly to my inbox or connect through my social profiles.',
+  email: 'haikoooojay@gmail.com',
+}
+
+export const SOCIAL_LINKS: SocialLinkItem[] = [
+  {
+    id: 'linkedin',
+    name: 'LinkedIn',
+    handle: 'in/haiko-jay-abuloc',
+    url: 'https://www.linkedin.com/in/haiko-jay-abuloc',
+    accentHex: '#38BDF8',
+  },
+  {
+    id: 'github',
+    name: 'GitHub',
+    handle: '@Haikyuuuux',
+    url: 'https://github.com/Haikyuuuux',
+    accentHex: '#A78BFA',
+  },
+  {
+    id: 'facebook',
+    name: 'Facebook',
+    handle: 'haiko.abuloc',
+    url: 'https://www.facebook.com/haiko.abuloc',
+    accentHex: '#60A5FA',
+  },
+]
+

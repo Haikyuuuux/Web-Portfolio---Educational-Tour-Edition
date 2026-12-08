@@ -11,6 +11,7 @@ const NAV_LINKS = [
   { label: 'Certificates', href: '#certifications' },
   { label: 'Visits', href: '#expedition' },
   { label: 'Archive', href: '#archive' },
+  { label: 'Contact', href: '#contact' },
 ]
 
 export function Navbar({ activeAccentHex }: NavbarProps) {
