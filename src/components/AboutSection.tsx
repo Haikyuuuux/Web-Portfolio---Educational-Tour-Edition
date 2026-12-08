@@ -1,7 +1,7 @@
 import { ArrowRight } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import type { TourPhoto } from '../data/tourData'
-import { ABOUT_ME, PROFILE_PHOTO, TECH_STACK, UNIVERSE_BG_PHOTO } from '../data/tourData'
+import { ABOUT_ME, PROFILE_PHOTO, TECH_STACK } from '../data/tourData'
 import { useSectionProgress } from '../hooks/useSectionProgress'
 import { ScrollReveal } from './ScrollReveal'
 
@@ -113,7 +113,6 @@ const PLANET_SPECS: Record<string, PlanetStyleSpec> = {
 
 export function AboutSection({ onOpenLightbox }: AboutSectionProps) {
   const profilePhoto = PROFILE_PHOTO
-  const universePhoto = UNIVERSE_BG_PHOTO
   const sectionRef = useRef<HTMLElement | null>(null)
   const [activeIndex, setActiveIndex] = useState(0)
   const [isUserInteracting, setIsUserInteracting] = useState(false)
@@ -155,26 +154,16 @@ export function AboutSection({ onOpenLightbox }: AboutSectionProps) {
       }`}
     >
       <div
-        className={`relative flex min-h-screen items-center overflow-x-clip rounded-t-3xl border-t border-white/10 bg-[#0A1424]/82 py-24 backdrop-blur-[2px] sm:py-28 lg:rounded-t-[2.25rem] ${
+        className={`relative flex min-h-screen items-center overflow-x-clip rounded-t-3xl border-t border-white/10 bg-[#0A1424]/48 py-24 backdrop-blur-[1px] sm:py-28 lg:rounded-t-[2.25rem] ${
           reducedMotion ? '' : 'lg:sticky lg:top-0 lg:min-h-screen lg:py-20'
         }`}
       >
-        {/* Universe image background */}
-        {universePhoto && (
-          <img
-            src={universePhoto.src}
-            alt=""
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-55"
-          />
-        )}
-
-        {/* Subtle deep-navy to violet ambient backdrop */}
+        {/* Subtle atmospheric tint letting the continuous deep-space parallax glide behind */}
         <div
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              'radial-gradient(circle at 80% 45%, rgba(139, 92, 246, 0.24) 0%, rgba(16, 28, 54, 0.56) 45%, rgba(10, 20, 36, 0.86) 85%)',
+              'radial-gradient(circle at 80% 45%, rgba(139, 92, 246, 0.16) 0%, rgba(16, 28, 54, 0.38) 45%, rgba(8, 15, 28, 0.65) 85%)',
           }}
         />
 
@@ -185,30 +174,30 @@ export function AboutSection({ onOpenLightbox }: AboutSectionProps) {
             transform: `translate3d(0, ${stickyLift}px, 0) scale(${stickyScale})`,
           }}
         >
-          <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-12">
-            {/* Left Column: Portrait + Lavender Title at Top; Bold Sci-Fi Quote + Button at Bottom */}
-            <ScrollReveal className="lg:col-span-5">
-              <div className="flex flex-col justify-between gap-14">
-            <div className="flex items-start gap-5 sm:gap-7">
+          <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-10">
+            {/* Left Column: Large Portrait + Lavender Title at Top; Bold Sci-Fi Quote + Button at Bottom */}
+            <ScrollReveal className="lg:col-span-6">
+              <div className="flex flex-col justify-between gap-9 lg:gap-10">
+            <div className="flex flex-col items-start gap-5 sm:flex-row sm:gap-7">
               {profilePhoto && (
                 <button
                   type="button"
                   onClick={() => onOpenLightbox([profilePhoto], 0)}
-                  className="group relative h-48 w-36 shrink-0 overflow-hidden rounded-lg bg-[#0D1A30] sm:h-60 sm:w-44"
+                  className="group relative h-72 w-56 shrink-0 overflow-hidden rounded-2xl border border-white/15 bg-[#0D1A30] shadow-[0_20px_60px_-15px_rgba(142,132,255,0.32)] sm:h-84 sm:w-64 lg:h-[22rem] lg:w-72 xl:h-[24rem] xl:w-[19rem]"
                 >
                   <img
                     src={profilePhoto.src}
-                    alt="HAIKO JAY ABULOC"
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    alt="Haiko Jay Cagas Abuloc portrait"
+                    className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                   />
                 </button>
               )}
 
               <div className="pt-1">
-                <h2 className="font-display text-2xl font-medium tracking-tight text-[#8E84FF] sm:text-3xl">
+                <h2 className="font-display text-2xl font-medium tracking-tight text-[#8E84FF] sm:text-3xl xl:text-4xl">
                   {ABOUT_ME.role}
                 </h2>
-                <p className="font-mono mt-1 text-xs tracking-wide text-[#8E84FF]/70 sm:text-sm">
+                <p className="font-mono mt-1.5 text-xs tracking-wide text-[#8E84FF]/70 sm:text-sm">
                   {ABOUT_ME.focus}
                 </p>
               </div>
@@ -243,27 +232,30 @@ export function AboutSection({ onOpenLightbox }: AboutSectionProps) {
             className="flex flex-col justify-between gap-8 lg:col-span-6 lg:col-start-7"
           >
             <div className="space-y-4 text-[15px] leading-[1.75] text-[#97A5CE] sm:text-[16px]">
-              <p>
-                <span className="font-semibold text-white">BSIT Student</span>{' '}
-                building modern full-stack web applications with{' '}
-                <span className="text-white/90">
-                  JavaScript, TypeScript, Tailwind CSS, React, Next.js, Java,
-                  PHP, Python, MySQL,
-                </span>{' '}
-                and <span className="text-white/90">Firebase</span>.
-              </p>
-              <p>
-                During our educational company visit across Davao City, I
-                explored how software engineering teams at{' '}
-                <span className="text-white/90">Jairosoft</span>, enterprise
-                builders at{' '}
-                <span className="text-white/90">Active Systems</span>,
-                emergency dispatchers at{' '}
-                <span className="text-white/90">Central 911</span>, and security
-                operations at <span className="text-white/90">PSSO</span> turn
-                code, networks, and data into reliable real-world systems.
-              </p>
-            </div>
+  <p>
+    Hi, I&apos;m <span className="font-semibold text-white">Haiko</span>, an{' '}
+    <span className="font-semibold text-white">aspiring IT student</span>{' '}
+    studying{' '}
+    <span className="text-white/90">web development</span> and working toward
+    becoming a{' '}
+    <span className="font-semibold text-white">network engineer</span>,
+    dedicated to crafting innovative, user-friendly digital experiences and
+    reliable systems. With a growing foundation in both modern web technologies
+    and computer networking, I thrive on transforming ideas into functional and
+    visually appealing web applications backed by dependable infrastructure. My
+    goal is to create seamless, engaging user experiences that leave a lasting
+    impact.
+  </p>
+  <p>
+    During our educational company visit across Davao City, I explored how
+    software engineering teams at{' '}
+    <span className="text-white/90">Jairosoft</span>, enterprise builders at{' '}
+    <span className="text-white/90">Active Systems</span>, emergency dispatchers
+    at <span className="text-white/90">Central 911</span>, and security
+    operations at <span className="text-white/90">PSSO</span> connect code,
+    resilient networks, and data to power reliable real-world systems.
+  </p>
+</div>
 
             {/* Interactive Cosmic Tech Constellation with subtle scroll parallax */}
             <div

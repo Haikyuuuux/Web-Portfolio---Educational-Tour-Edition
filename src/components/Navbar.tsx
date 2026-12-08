@@ -56,7 +56,7 @@ export function Navbar({ activeAccentHex }: NavbarProps) {
               boxShadow: `0 0 12px ${activeAccentHex}`,
             }}
           />
-          <span>BSIT.</span>
+          <span>ABULOC, H.J.</span>
         </a>
 
         {/* Minimal floating pill navigation on top-right */}

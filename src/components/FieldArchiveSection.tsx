@@ -8,7 +8,6 @@ import {
 } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import type { TourPhoto } from '../data/tourData'
-import { UNIVERSE_BG_PHOTO } from '../data/tourData'
 import { useSectionProgress } from '../hooks/useSectionProgress'
 import { ScrollReveal } from './ScrollReveal'
 
@@ -96,8 +95,6 @@ export function FieldArchiveSection({
     })
   }
 
-  const universePhoto = UNIVERSE_BG_PHOTO
-
   return (
     <section
       id="archive"
@@ -109,26 +106,18 @@ export function FieldArchiveSection({
       }`}
     >
       <div
-        className={`relative overflow-x-clip bg-[#0A1324]/82 py-20 backdrop-blur-[2px] sm:py-28 ${
+        className={`relative overflow-x-clip bg-[#0A1324]/48 py-20 backdrop-blur-[1px] sm:py-28 ${
           reducedMotion
             ? ''
             : 'lg:sticky lg:top-0 lg:flex lg:min-h-screen lg:items-center lg:rounded-t-[2.25rem] lg:py-20'
         }`}
       >
-        {universePhoto && (
-          <img
-            src={universePhoto.src}
-            alt=""
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-50"
-          />
-        )}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              'linear-gradient(180deg, rgba(10, 19, 36, 0.72) 0%, rgba(10, 19, 36, 0.56) 50%, rgba(5, 7, 14, 0.85) 100%)',
+              'linear-gradient(180deg, rgba(10, 19, 36, 0.52) 0%, rgba(10, 19, 36, 0.36) 50%, rgba(5, 7, 14, 0.68) 100%)',
           }}
         />
         <div

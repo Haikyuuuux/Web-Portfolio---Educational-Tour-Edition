@@ -1,3 +1,5 @@
+import publicImages from 'virtual:public-images'
+
 export interface TourPhoto {
   id: string
   src: string
@@ -37,14 +39,6 @@ export interface TechItem {
   accentHex: string
 }
 
-const rawImageModules = import.meta.glob(
-  '../../images/**/*.{webp,WEBP,png,PNG,jpg,JPG,jpeg,JPEG,avif,AVIF,gif,GIF}',
-  {
-    eager: true,
-    import: 'default',
-  },
-) as Record<string, string>
-
 const KNOWN_COMPANY_FOLDERS = new Set([
   'jairosoft',
   'activesystems',
@@ -70,61 +64,31 @@ function parseImagesByFolder(): {
   let heroPlanetPhoto: TourPhoto | null = null
   let universeBgPhoto: TourPhoto | null = null
 
-  const sortedEntries = Object.entries(rawImageModules).sort(([a], [b]) =>
-    a.localeCompare(b),
-  )
+  for (const record of publicImages) {
+    const folder = record.folder.toLowerCase()
+    const filename = record.filename
+    const photo: TourPhoto = {
+      id: `${folder}-${filename}`,
+      src: record.url,
+      filename,
+      folder,
+      label: folder.toUpperCase(),
+    }
 
-  for (const [fullPath, src] of sortedEntries) {
-    const normalized = fullPath.replace(/\\/g, '/')
-    const match = normalized.match(/\/images\/([^/]+)\/([^/]+)$/)
-    const rootMatch = normalized.match(/\/images\/([^/]+)$/)
-
-    if (match) {
-      const folder = match[1].toLowerCase()
-      const filename = match[2]
-      const photo: TourPhoto = {
-        id: `${folder}-${filename}`,
-        src,
-        filename,
-        folder,
-        label: folder.toUpperCase(),
-      }
-
-      const lowerName = filename.toLowerCase()
-      if (
-        lowerName.includes('planet-earth') ||
-        lowerName.startsWith('earth.')
-      ) {
-        heroPlanetPhoto = { ...photo, label: 'LANDING' }
-      } else if (lowerName.startsWith('universe.')) {
-        universeBgPhoto = { ...photo, label: 'UNIVERSE' }
-      } else if (KNOWN_COMPANY_FOLDERS.has(folder)) {
-        byCompany[folder].push(photo)
-      } else {
-        extra.push(photo)
-      }
-    } else if (rootMatch) {
-      const filename = rootMatch[1]
-      const lowerName = filename.toLowerCase()
-      const photo: TourPhoto = {
-        id: `root-${filename}`,
-        src,
-        filename,
-        folder: 'others',
-        label: 'ARCHIVE',
-      }
-      if (lowerName.includes('profile')) {
-        profilePhoto = { ...photo, label: 'PROFILE' }
-      } else if (
-        lowerName.includes('planet-earth') ||
-        lowerName.startsWith('earth.')
-      ) {
-        heroPlanetPhoto = { ...photo, label: 'LANDING' }
-      } else if (lowerName.startsWith('universe.')) {
-        universeBgPhoto = { ...photo, label: 'UNIVERSE' }
-      } else {
-        extra.push(photo)
-      }
+    const lowerName = filename.toLowerCase()
+    if (lowerName.includes('profile') || lowerName.includes('abuloc')) {
+      profilePhoto = { ...photo, label: 'PROFILE' }
+    } else if (
+      lowerName.includes('planet-earth') ||
+      lowerName.startsWith('earth.')
+    ) {
+      heroPlanetPhoto = { ...photo, label: 'LANDING' }
+    } else if (lowerName.startsWith('universe.')) {
+      universeBgPhoto = { ...photo, label: 'UNIVERSE' }
+    } else if (KNOWN_COMPANY_FOLDERS.has(folder)) {
+      byCompany[folder].push(photo)
+    } else {
+      extra.push(photo)
     }
   }
 

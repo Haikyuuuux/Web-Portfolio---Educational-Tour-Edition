@@ -1,7 +1,6 @@
 import { Expand, ExternalLink, ImagePlus, Plus } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import type { CompanyVisit, TourPhoto } from '../data/tourData'
-import { UNIVERSE_BG_PHOTO } from '../data/tourData'
 import { useSectionProgress } from '../hooks/useSectionProgress'
 import { ScrollReveal } from './ScrollReveal'
 
@@ -73,7 +72,6 @@ export function ExpeditionSection({
   )
   const featuredPhoto = activeCompanyPhotos[activePhotoIndex]
 
-  const universePhoto = UNIVERSE_BG_PHOTO
   const sphereRotation = reducedMotion ? 0 : stickyProgress * 220
   const sphereScale = reducedMotion
     ? 1
@@ -90,29 +88,15 @@ export function ExpeditionSection({
           : 'lg:-mt-[10vh] lg:rounded-t-[2.25rem] lg:shadow-[0_-40px_110px_rgba(4,6,13,0.92)]'
       }`}
       style={{
-        background: `linear-gradient(180deg, rgba(7, 6, 15, 0.88) 0%, rgba(17, 11, 34, 0.86) 50%, rgba(9, 12, 24, 0.9) 100%)`,
+        background: `linear-gradient(180deg, rgba(7, 6, 15, 0.56) 0%, rgba(17, 11, 34, 0.52) 50%, rgba(9, 12, 24, 0.62) 100%)`,
       }}
     >
-      {/* Sticky full-viewport universe background & dynamic chapter glow */}
+      {/* Dynamic chapter ambient aura over the continuous scrolling universe */}
       <div
         className="pointer-events-none sticky top-0 h-0 w-full overflow-visible"
         aria-hidden="true"
       >
         <div className="relative h-screen w-full overflow-hidden lg:rounded-t-[2.25rem]">
-          {universePhoto && (
-            <img
-              src={universePhoto.src}
-              alt=""
-              className="h-full w-full object-cover object-center opacity-50"
-            />
-          )}
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                'linear-gradient(180deg, rgba(7, 6, 15, 0.65) 0%, rgba(14, 10, 28, 0.52) 50%, rgba(9, 12, 24, 0.72) 100%)',
-            }}
-          />
           <div
             className="absolute top-24 right-[8%] h-[420px] w-[420px] rounded-full blur-[150px] transition-colors duration-700"
             style={{ backgroundColor: activeVisit.glowRgba }}

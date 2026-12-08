@@ -14,7 +14,6 @@ import {
   EXTRA_ARCHIVE_PHOTOS,
   JOURNAL_OVERVIEW,
   PROFILE_PHOTO,
-  UNIVERSE_BG_PHOTO,
   type CompanyVisit,
   type TourPhoto,
 } from './data/tourData'
@@ -156,19 +155,7 @@ export function App() {
           />
         </main>
 
-        <footer className="relative z-40 overflow-hidden border-t border-white/10 bg-[#05070E]/90 py-10 backdrop-blur-sm">
-          {UNIVERSE_BG_PHOTO && (
-            <img
-              src={UNIVERSE_BG_PHOTO.src}
-              alt=""
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-45"
-            />
-          )}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[#05070E]/65"
-          />
+        <footer className="relative z-40 overflow-hidden border-t border-white/10 bg-[#05070E]/65 py-10 backdrop-blur-sm">
           <ScrollReveal className="relative z-10">
             <div className="mx-auto flex max-w-[1440px] flex-col items-start justify-between gap-4 px-5 sm:flex-row sm:items-center sm:px-10">
               <div className="flex items-center gap-3">
@@ -176,7 +163,7 @@ export function App() {
                   <img
                     src={PROFILE_PHOTO.src}
                     alt="BSIT student avatar"
-                    className="h-8 w-8 rounded-full border border-white/20 object-cover"
+                    className="h-8 w-8 rounded-full border border-white/20 object-cover object-top"
                   />
                 )}
                 <div>
